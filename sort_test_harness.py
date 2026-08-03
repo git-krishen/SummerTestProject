@@ -8,12 +8,13 @@ from sortingalgorithms.bubble_sort import bubble_sort
 from sortingalgorithms.tim_sort import tim_sort
 
 class SortTestHarness:
-    reverse_sorted_arr = list(reversed(list(range(100000))))
+    test_arr_length = 100000
+    reverse_sorted_arr = list(reversed(list(range(test_arr_length))))
 
     def __init__(self, *sort_funcs):
         self.sort_funcs = sort_funcs
-        self.random_arr = [random.randint(-(2**31), (2**31)-1) for _ in range(100000)]
-        self.part_random_arr = [random.randint(-(2**31), (2**31)-1) for _ in range(50000)] + list(range(50000,100000))
+        self.random_arr = [random.randint(-(2**31), (2**31)-1) for _ in range(self.test_arr_length)]
+        self.part_random_arr = [random.randint(-(2**31), (2**31)-1) for _ in range(self.test_arr_length//2)] + list(range(self.test_arr_length//2,self.test_arr_length))
 
     def compare_all(self):
         results = []
@@ -51,16 +52,19 @@ class SortTestHarness:
         }
 
     def run_test(self, sort_func, test_arr):
-        print("Running test")
+        print(f"Test initiated on {sort_func.__name__}")
         try:
             expected = sorted(test_arr)
             start = time.perf_counter_ns()
             result = sort_func(test_arr)
             elapsed = time.perf_counter_ns() - start
+            print(f"{sort_func.__name__} successfully sorted test array.")
             return str(elapsed)
         except AssertionError as e:
+            print(f"{sort_func.__name__} incorrectly sorted test array.")
             return "Failed to properly sort array."
         except Exception as e:
+            print(f"{sort_func.__name__} threw an error while sorting.")
             return f"An unexpected error occurred: {e}"
 
 if __name__ == "__main__":

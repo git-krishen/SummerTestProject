@@ -1,5 +1,5 @@
 """
-Quick Sort. Time complexity O(nlogn).
+Hoare Partition Quick Sort. Time complexity O(nlogn).
 
 Arguments:
     arr: Unsorted array.
