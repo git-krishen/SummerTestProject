@@ -1,0 +1,13 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: sorting-comparison-test
+spec:
+  template:
+    spec:
+      containers:
+      - name: sort-comparer
+        image: sort-test:latest
+        imagePullPolicy: Never
+      restartPolicy: OnFailure
+  backoffLimit: 2
